@@ -6,8 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "minifier": "node scripts/minifier.js",
-    "concatjs": "node scripts/concatjs.js"
-
+    "concatjs": "node scripts/concatjs.js",
+    "build": "npm run concatjs && npm run minifier"
   },
   "repository": {
     "type": "git",

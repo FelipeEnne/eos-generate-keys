@@ -1,12 +1,15 @@
 let minify = require('html-minifier').minify;
 let fs = require('fs');
 
-let result = minify(fs.readFileSync('./index.html', "utf8"), {  
+// plugin/index.html fica na mesma pasta que o script gerado
+let html = fs.readFileSync('./generate-key.html', "utf8")
+  .replace('src="plugin/index.js"', 'src="index.js"');
+
+let result = minify(html, {
   removeAttributeQuotes: true,
-  collapseInlineTagWhitespace:true,
-  collapseWhitespace:true,
+  removeComments: true,
+  collapseWhitespace: true,
 });
 
-
-fs.writeFile('./plugin/index.html', result, (error) => { console.log(error) });
-
+fs.writeFileSync('./plugin/index.html', result);
+console.log("HTML generated and saved:", 'plugin/index.html');
