@@ -1,55 +1,55 @@
 # eos-generate-keys
 
-Gerador de pares de chaves (pública e privada) para a rede EOS. Roda inteiramente no navegador: as chaves são geradas localmente, sem requisições de rede.
+A key pair (public and private) generator for the EOS network. It runs entirely in the browser: keys are generated locally, with no network requests.
 
-> **Atenção:** salve a chave privada assim que gerá-la, em mais de um local seguro. Ela não pode ser recuperada: sem ela, você perde o acesso aos seus tokens.
+> **Warning:** save your private key as soon as you generate it, in more than one secure location. It cannot be recovered: without it, you lose access to your tokens.
 
-## Como usar
+## Usage
 
-Baixe o repositório, abra `generate-key.html` no navegador e clique em **Generate EOS key**. Não é preciso instalar nada, e a página funciona sem internet.
+Download the repository, open `generate-key.html` in your browser and click **Generate EOS key**. There is nothing to install, and the page works offline.
 
-## Como embutir em outra página
+## Embedding in another page
 
-Hospede a pasta `plugin/` e carregue-a em um `iframe`:
+Host the `plugin/` folder and load it in an `iframe`:
 
 ```html
 <iframe
-  src="https://SEU_DOMINIO/plugin/index.html"
+  src="https://YOUR_DOMAIN/plugin/index.html"
   sandbox="allow-scripts"
-  title="Gerador de chaves EOS"
+  title="EOS key generator"
   width="100%"
   height="400"
 ></iframe>
 ```
 
-O atributo `sandbox="allow-scripts"` impede que os scripts da página hospedeira leiam a chave privada dentro do `iframe`. Ele não protege contra uma página hospedeira comprometida, que pode trocar o `iframe` por outro. Só embuta o gerador em páginas de sua confiança.
+The `sandbox="allow-scripts"` attribute prevents scripts on the host page from reading the private key inside the `iframe`. It does not protect against a compromised host page, which could replace the `iframe` with another one. Only embed the generator in pages you trust.
 
-Evite colar o HTML do plugin direto na página: nesse caso, qualquer script dela consegue ler a chave privada.
+Avoid pasting the plugin's HTML directly into a page: any script on that page would be able to read the private key.
 
-## Desenvolvimento
+## Development
 
-É preciso ter Node.js e npm.
+Node.js and npm are required.
 
 ```bash
 npm ci
 npm run build
 ```
 
-| Comando | O que faz |
+| Command | Description |
 | --- | --- |
-| `npm run build` | Executa os dois comandos abaixo |
-| `npm run concatjs` | Junta e minifica os scripts de `src/js` em `plugin/index.js` |
-| `npm run minifier` | Minifica `generate-key.html` em `plugin/index.html` |
+| `npm run build` | Runs both commands below |
+| `npm run concatjs` | Bundles and minifies the scripts in `src/js` into `plugin/index.js` |
+| `npm run minifier` | Minifies `generate-key.html` into `plugin/index.html` |
 
-Não edite os arquivos de `plugin/` à mão, pois o build os sobrescreve. Rode `npm run build` depois de alterar `src/js` ou `generate-key.html`; a página `generate-key.html` também usa o script gerado.
+Do not edit the files in `plugin/` by hand, as the build overwrites them. Run `npm run build` after changing `src/js` or `generate-key.html`; the `generate-key.html` page also uses the generated script.
 
-## Estrutura
+## Structure
 
-| Caminho | Conteúdo |
+| Path | Contents |
 | --- | --- |
-| `generate-key.html` | Página do gerador |
-| `src/js/index.js` | Geração, conferência e exibição das chaves |
-| `src/js/lib.js` | Funções auxiliares |
-| `src/js/ecc.js` | Biblioteca de criptografia (`eos_ecc`) |
-| `scripts/` | Scripts de build |
-| `plugin/` | Versão gerada, pronta para embutir |
+| `generate-key.html` | Generator page |
+| `src/js/index.js` | Generates, verifies and displays the keys |
+| `src/js/lib.js` | Helper functions |
+| `src/js/ecc.js` | Cryptography library (`eos_ecc`) |
+| `scripts/` | Build scripts |
+| `plugin/` | Generated version, ready to embed |
